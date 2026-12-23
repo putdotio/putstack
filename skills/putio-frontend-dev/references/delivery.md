@@ -27,6 +27,8 @@ Each repo's workflows and release config own its targets, triggers, and gates.
   as `@effect/tsgo`. Never pin a version there.
 - Before release, check the trusted ref, identity and artifact handoff against
   Delivery model. Stop if PR code could reach secrets or a privileged trigger.
+  In a new pipeline, build without secrets, then sign and publish in a separate
+  job that runs no repository code.
   Check the repository's live Environment restrictions before dispatch.
 - After a delivery change, run the artifact or app smoke check, or record the
   missing one as a repo gap.
@@ -36,8 +38,8 @@ Each repo's workflows and release config own its targets, triggers, and gates.
 - Default `verify` runs without secrets; secret-dependent flows get their own
   target (`live-test`, `deploy`, `release`).
 - Use Secrets management for profile selection and process injection.
-  Agents never run `op`. Only create a gitignored `0600` `.env.local` when
-  a tool cannot read the process environment. Remove it before cleanup.
+  Agents never run `op` or write credentials to a plaintext file. When a tool
+  cannot read the process environment, stop and report the gap.
 - Exceptions keep their own setup: native Xcode builds, repos that
   hold signing material, and repos whose `.env.example` carries plain device or
   runtime values.

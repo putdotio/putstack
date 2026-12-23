@@ -18,7 +18,8 @@ templates live in Notion:
   hazards for changing code there.
 - Keep existing architecture maps to module boundaries and data flow. Skip
   separate overviews, behavior specs and testing or harness catalogs. Other
-  docs cover shipped packages or licenses.
+  docs cover shipped packages, licenses, and manual release steps
+  (`docs/releasing.md`).
 - Docs use kebab-case names, such as `docs/migrating-v12.md`.
 - PR and issue templates hold the review checklist; `CONTRIBUTING.md`
   summarizes it. Templates name the media route: `gh pr create --attach` or
