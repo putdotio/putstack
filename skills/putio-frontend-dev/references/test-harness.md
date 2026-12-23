@@ -67,8 +67,10 @@ count and extend the ban.
 - A seeded API proves the sign-in and signed-out screens. Only a dedicated live
   sign-in journey proves real sign-in, and only it requests real codes.
 - Live proofs start signed in. Reuse a session: keep the install, or cache the
-  app's token per host outside the repo, owner-only. Never request a code per
-  run or per fresh device.
+  app's token per host outside the repo, encrypted with the `age` identity that
+  unlocks fnox. Never write the token in plaintext. Check that `age` and the
+  identity work before requesting a code. Never request a code per run or per
+  fresh device.
 - Never sign out a reused session in teardown; that revokes it for every run.
 - Run code-spending steps one at a time across parallel lanes.
 - Never retry or poll a 429. Stop and report `X-RateLimit-Reset`. A
