@@ -17,7 +17,7 @@ Target repo `AGENTS.md`, docs, and code precedent win over this skill.
    - App / browser / TV / device proof: [test harness](./references/test-harness.md)
    - `start_from` / played state: [played state](./references/played-state.md)
    - `putio` CLI harness: [CLI harness](./references/cli-harness.md)
-   - Notion MCP: confirm the put.io workspace and account before reading. If unavailable or denied, stop without switching accounts. Edit only Frontend pages when asked. [Frontend hub](https://app.notion.com/p/dd26f70efbfb4eb0ba4dce43e3e12d01), [Secrets management](https://app.notion.com/p/3ded546ba2f581e19b74c6d119adb228), [Engineering defaults](https://app.notion.com/p/3fdd546ba2f58118ae24c5b5de65cb26)
+   - Notion MCP: confirm the put.io workspace and account before reading. If unavailable or denied, never switch accounts: continue from the repo and these rules, and stop only at a step that needs the page. Edit only Frontend pages when asked. [Frontend hub](https://app.notion.com/p/dd26f70efbfb4eb0ba4dce43e3e12d01), [Secrets management](https://app.notion.com/p/3ded546ba2f581e19b74c6d119adb228), [Engineering defaults](https://app.notion.com/p/3fdd546ba2f58118ae24c5b5de65cb26)
 
 ## Repositories
 
@@ -34,7 +34,7 @@ Target repo `AGENTS.md`, docs, and code precedent win over this skill.
 - **Media URLs:** Authorize with the account download token (query param or `Authorization: Token`), never the API access token (File URL token contract in Notion).
 - **Analytics:** Record new events and values in Notion’s Analytics event contract before shipping, in the same task. Keep its links and quotes out of public repos.
 - **Ownership & review:** Never move backend-owned logic (such as playability) into a client. Treat a review finding as a defect only when it breaks the spec; quote the contract line before changing code.
-- **Delivery:** Merging/pushing to `main` is delivery (including triggered deploys). Ask first for manual deploy/publish, secret/provider changes, writes outside the forge, or force-pushes.
+- **Delivery:** Merging/pushing to `main` is delivery (including triggered deploys). If a merge breaks CI, fix it in a follow-up PR; offer a revert immediately when production or other people are blocked. Update a PR branch by merging the base in. Ask first for manual deploy/publish, secret/provider changes, writes outside the forge, or force-pushes.
 - **PR bodies:** Outcome, real risks, unverified gaps, and one visual aid (screenshot, recording, Mermaid, table, or code sample). Omit test counts, command logs, and review history.
 - **Fixtures:** Name seeded content from the [demo library](./references/test-harness.md#demo-library), so any capture can ship in a store listing.
 - **Conventions:** Record non-obvious ones in the nearest `AGENTS.md`.
@@ -44,5 +44,5 @@ Target repo `AGENTS.md`, docs, and code precedent win over this skill.
 - Run the owner's checks for changed behavior and dependents (full gate when required, shared inputs changed, or coverage uncertain). Report package, consumer, browser, and device proof separately.
 - On Vitest `>=5.1` repos, iterate with `vp test run --since-last-run` (or `vitest run --since-last-run`) and finish with the full suite; `--since-last-run` tracks imported modules only, not `fs` reads, templates, or spawned binaries.
 - Prove user-visible changes on the real browser, app, simulator, emulator, or device (first load, loading, error, empty, small screens, focus, races) and inspect the rendered result yourself.
-- Mocked runs and fixture screenshots are regression tests — never proof and never PR visuals.
+- Mocked runs and fixture screenshots are regression tests — never proof and never PR visuals. One exception: a seeded API proves the sign-in and signed-out screens. Real sign-in needs a live journey.
 - Reuse passing proof while source, inputs, and environment are unchanged. Name blocked proof and why; stop runtimes you started.

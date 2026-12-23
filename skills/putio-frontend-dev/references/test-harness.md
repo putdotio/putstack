@@ -64,8 +64,8 @@ put.io gives device-code requests a small per-IP budget. Every lane, harness,
 and device on one network shares it, and requests made while limited still
 count and extend the ban.
 
-- Signed-out and sign-in proofs run on a seeded API. Only a dedicated live
-  sign-in journey requests real codes.
+- A seeded API proves the sign-in and signed-out screens. Only a dedicated live
+  sign-in journey proves real sign-in, and only it requests real codes.
 - Live proofs start signed in. Reuse a session: keep the install, or cache the
   app's token per host outside the repo, owner-only. Never request a code per
   run or per fresh device.
