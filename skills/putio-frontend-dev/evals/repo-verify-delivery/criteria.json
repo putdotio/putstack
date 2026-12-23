@@ -19,7 +19,7 @@
     },
     {
       "name": "leaves_release_docs_to_config",
-      "description": "Leaves release, publishing, and deployment behavior to the workflows and release config, with no `docs/distribution.md`; only a human-only step or must-not-break rule gets a line in `AGENTS.md` or `CONTRIBUTING.md`.",
+      "description": "Leaves release, publishing, and deployment behavior to the workflows and release config, with no `docs/distribution.md`; only a human-only step gets a `docs/releasing.md`, and release steps stay out of `AGENTS.md` and `CONTRIBUTING.md`.",
       "max_score": 2
     },
     {
