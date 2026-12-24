@@ -15,7 +15,7 @@
     "@types/node": "^26.6.11",
     "@uinaf/agent-plugin-stuff": "4.0.0",
     "github-actionlint": "1.7.12",
-    "oxfmt": "0.83.0",
+    "oxfmt": "0.84.0",
     "typescript": "7.1.2"
   }
 }
