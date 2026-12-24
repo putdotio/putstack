@@ -51,6 +51,6 @@
   "tools": [
     { "name": "taizn", "repo": "putdotio/taizn", "path": "~/projects/putdotio/taizn", "owns": ["frontend"], "mode": "managed", "visibility": "public", "topics": ["putio", "frontend", "open-source", "cli", "harness", "samsung", "samsung-tv", "tizen", "tizen-tv", "tv", "widget", "typescript"] },
     { "name": "rokit", "repo": "putdotio/rokit", "path": "~/projects/putdotio/rokit", "owns": ["frontend"], "mode": "managed", "visibility": "public", "topics": ["putio", "frontend", "open-source", "cli", "harness", "roku", "tv", "brightscript", "typescript", "developer-tools"] },
-    { "name": "putio-emulator", "repo": "putdotio/putio-emulator", "path": "~/projects/putdotio/putio-emulator", "owns": ["frontend"], "mode": "managed", "visibility": "public", "topics": ["putio", "frontend", "open-source", "cli", "emulator", "rust", "testing", "putio-api", "developer-tools"] }
+    { "name": "putio-emulator", "repo": "putdotio/putio-emulator", "path": "~/projects/putdotio/putio-emulator", "owns": ["frontend"], "mode": "managed", "visibility": "private", "topics": ["putio", "frontend", "cli", "emulator", "rust", "testing", "putio-api", "developer-tools"] }
   ]
 }
