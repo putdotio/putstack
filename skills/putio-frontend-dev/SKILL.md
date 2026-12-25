@@ -45,4 +45,7 @@ Target repo `AGENTS.md`, docs, and code precedent win over this skill.
 - On Vitest `>=5.1` repos, iterate with `vp test run --since-last-run` (or `vitest run --since-last-run`) and finish with the full suite; `--since-last-run` tracks imported modules only, not `fs` reads, templates, or spawned binaries.
 - Prove user-visible changes on the real browser, app, simulator, emulator, or device (first load, loading, error, empty, small screens, focus, races) and inspect the rendered result yourself.
 - Mocked runs and fixture screenshots are regression tests — never proof and never PR visuals. One exception: a seeded API proves the sign-in and signed-out screens. Real sign-in needs a live journey.
+- Before merging a device-visible change, prove it on the real device against the live API, with a negative control. Without a device, name the gap and leave the merge to the owner.
+- A fix that changes only state or rules, and touches no media events, focus, remote keys, Cast or UI, can skip the real device. It needs a test that fails on the base, plus a live-API run with a negative control on a simulator, emulator or browser.
+- Compare matching crops of the board and the capture before merging a UI change.
 - Reuse passing proof while source, inputs, and environment are unchanged. Name blocked proof and why; stop runtimes you started.
