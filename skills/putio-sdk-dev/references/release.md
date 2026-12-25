@@ -14,10 +14,13 @@ Check live provider settings before claiming a security posture.
 
 ## Before publishing
 
-- Apply Delivery model to refs, triggers, action pins and clean installs.
-  Stop if untrusted code can reach credentials or inject an artifact.
-- Use the registry's trusted publisher where available. For npm, preserve
-  the [shared workflow](https://github.com/putdotio/.github) identity.
+- Publish only from a trusted ref. Stop if pull request code can reach
+  credentials or the artifact.
+- In the release job, pin actions to full commit SHAs, install from the frozen
+  lockfile and restore no cache.
+- Use the registry's trusted publisher where available, and check that the
+  published package has provenance. For npm, call the
+  shared [`frontend-release-npm.yml`](https://github.com/putdotio/.github#frontend-release-npmyml).
 - **Order**: run the repo's full verification, inspect the packed package or
   built artifact, then load credentials and publish.
 - **Versions**: build versioned releases from the release tag, with manifest

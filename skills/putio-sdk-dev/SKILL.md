@@ -12,7 +12,7 @@ Target repo `AGENTS.md`, docs, and release policy win. Detail lives in Notion: [
 - **Shape & scope:** Public, domain-first, native packages — Effect-first TypeScript (canonical full client), `async throws` Swift, coroutine-first Kotlin. Swift and Kotlin stay narrower and widen only for verified backend behavior first-party apps use.
 - **Boundary:** Parse at the boundary; parsed types and typed errors are public API. Keep parallel public clients (e.g., Promise and Effect) aligned.
 - **Sources of truth (in order):** backend behavior/tests → current first-party app usage → maintained SDKs → archived clients → published docs.
-- **Endpoint changes:** Verify backend/app usage first; update request model, response parser, error mapping, public export, deterministic tests, and README/API docs together; add a non-destructive live test when local tests cannot prove behavior.
+- **Endpoint changes:** Verify backend and app usage first. Then change together: request model, response parser, error mapping per operation, the public method in its domain namespace, and README/API docs. Deterministic tests cover the request sent, parsing, each mapped error and the public client. Add a non-destructive live test when local tests cannot prove behavior.
 
 ## Verification & delivery
 

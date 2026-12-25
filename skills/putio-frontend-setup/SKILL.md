@@ -44,10 +44,14 @@ It prints one table of `item`, `status`, and `fix`. Statuses: `ok`, `missing`
 
 ## Steps
 
-1. Run the script with the named profile and verb.
-2. Resolve every `manual` row that starts with `agent:`. Find the put.io
-   connection in this harness's MCP list or its gateway (such as executor),
-   then make the read-only call the row names.
+1. Run the script with the named profile and verb. `check` changes nothing:
+   report its rows. If `converge` still needs a system package, such as
+   `fontconfig`, install it with the package manager and converge once more. If
+   that fails, report the row with its fix. Unpack or build nothing by hand.
+2. Resolve every `manual` row that starts with `agent:`. Look for the put.io
+   connection among your own tools or their gateway (such as executor), then
+   make the read-only call the row names. A connection that is not there is
+   `missing`: do not search the machine for one.
 3. Report the final table with each `agent:` row set to `ok` or `missing`. Hand
    the `human:` and `unprovisioned` rows to the user.
 

@@ -14,7 +14,7 @@ Target repo `AGENTS.md` files and current tags win over this skill.
 3. Pick the repo and branch line below. Confirm the bug on its live code path.
 4. Read the repo's `AGENTS.md`, recent merged PRs, and closed issues.
 5. Check [rejected approaches](./references/rejected.md) before you propose a fix.
-6. Confirm the put.io Notion account, then follow “How frontend work is tracked” for verified reports. If access fails, stop without switching accounts.
+6. File the report only when asked. Confirm the put.io Notion account, then follow “How frontend work is tracked”. If access fails, keep the account, give the routing answer and say that nothing was filed.
 7. Public issues and PRs carry no customer details and no links to private sources.
 
 ## Surface to repo
@@ -23,6 +23,7 @@ Target repo `AGENTS.md` files and current tags win over this skill.
 | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | `app.put.io`, `auth.put.io`, `put.io` marketing site, TV web rewrite | `putio-web`                                                                                              |
 | `tv.put.io`, packaged Tizen and webOS legacy shells                  | `putio-tv-legacy`                                                                                        |
+| iPhone, iPad, Apple TV, Android, Fire TV                             | See [Branch lines](#branch-lines)                                                                        |
 | Browser extension                                                    | `putio-webextension`                                                                                     |
 | Roku                                                                 | `putio-roku`                                                                                             |
 | `static.put.io`                                                      | `putio-static`                                                                                           |
@@ -61,7 +62,7 @@ Route by project and release prefix:
 - Check `app`, `app_version`, `runtime`, `os_version`, and `video_player`.
 - `putio-tv-legacy` PostHog sends only `app_opened`. No playback events is normal there.
 - `putio-web` `apps/tv` PostHog emits `app: "tv"`, `playback_started`, and the signed-in user ID as `distinct_id`.
-- Sentry: search `user.id:<id>` across projects, then filter by the reported release.
-- `putio-web` `apps/tv` Sentry events carry no user ID. Match them by time window, release, and OS.
+- Sentry: search `user.id:<id>`, then filter by the reported release.
+- That search finds nothing for `putio-android` 3.x, where `user.id` is a random install ID, or for `putio-web` `apps/tv`, which sends none. Match those by time window, release and OS.
 - A stalling or buffering stream usually raises no error.
 - For a stall with no error, recommend to support that the user try another video player or playback method. State that no error was found.

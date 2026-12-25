@@ -18,6 +18,9 @@ fix the lower one.
 
 ## Rules
 
+- A new shared color, font or icon starts in `putio-design`. After its release,
+  the `DESIGN.md` generator writes the value, and the board uses that token.
+  Type no value by hand in either.
 - On web, follow Tailwind's names and scales (`--space-N` is `p-N`); the root
   font size stays 100%. TV and native platforms keep their own grids.
 - Stories and Playwright specs test behavior, never computed styles or copy;
@@ -28,10 +31,12 @@ fix the lower one.
 ## Loop
 
 1. **Capture** the shipped app through the repository's harness.
-2. **Board** the change in the platform's Paper file, starting from those
-   captures, with references beside it.
+2. **Board** the change in the platform's Paper file, found through the
+   [Design canvases](#paper) index. Read the page right before you edit it, and
+   start from those captures, with references beside it.
 3. **Record** the chosen option in `DESIGN.md`, in the pull request that
-   builds it or in a docs pull request before it.
+   builds it or in a docs pull request before it. Run the repository's
+   `DESIGN.md` lint.
 4. **Build**, then compare proof captures against the board.
 
 ## `DESIGN.md`
