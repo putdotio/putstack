@@ -22,7 +22,7 @@ Contributor guidance for this public put.io skill catalog.
 - Write skill scripts in TypeScript that Node runs directly, using Node
   built-ins only. `pnpm run verify` typechecks and tests them.
 - Keep `agents/openai.yaml` picker metadata aligned with `SKILL.md`.
-- Keep eval scenarios under `skills/<name>/evals/<scenario>/` as `task.md`
+- Keep eval scenarios under `evals/<skill>/<scenario>/` as `task.md`
   plus `criteria.json`. Update an eval only when its scenario or acceptance
   criteria changed.
 - Setup, validation, and PR notes: [CONTRIBUTING.md](CONTRIBUTING.md).
