@@ -57,7 +57,9 @@ File links are private: they live in Notion.
 - Read a board right before you edit it. Others edit the file between your
   reads.
 - Add a new space for a platform as a page in its existing file.
-- Boards carry one-line titles and labels. Rules, parity lists and rationale
-  go to Notion.
+- Planning visuals go in the platform's file too, on their own page. Specs
+  and rationale go to Notion.
+- Boards carry one-line titles and labels. Rules and parity lists go to
+  Notion.
 - Reference captures of ecosystem apps stay on the file's References page,
   labeled with the app's name.
