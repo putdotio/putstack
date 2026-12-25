@@ -44,6 +44,8 @@ claude plugin install putstack@putdotio
 
 The marketplace serves `main`.
 
+Installed as `putstack@putstack`? Follow [the steps to switch](https://github.com/putdotio/putstack/pull/180).
+
 Codex takes the same marketplace with `codex plugin marketplace add` and
 `codex plugin add`. The root `plugin.json` follows
 [Agent Plugins](https://agent-plugins.org) for other clients that install
