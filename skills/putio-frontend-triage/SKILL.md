@@ -1,6 +1,6 @@
 ---
 name: putio-frontend-triage
-description: "Find which put.io repo, branch and build a bug report, Sentry alert or QA finding belongs to, and which users it affects. Use when the owner is not known yet. Not for planning or writing a fix, code review, or backend bugs."
+description: "Find which put.io repo, branch and build a bug report, Sentry alert or QA finding belongs to, and which users it affects. Use when the owner or the affected users are not known yet. Not for planning or writing a fix, code review, or backend bugs."
 ---
 
 # put.io frontend triage
