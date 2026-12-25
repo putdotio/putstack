@@ -36,6 +36,8 @@ they carry plain names any listing can show.
 - People: fictional first names.
 - Release-style input (resolution, codec, release group, `SxxEyy`) lives inside
   the parser test that needs it, with `PUTIO` as the group.
+- After a rename, record the snapshots and visual baselines that show the old
+  names again.
 
 ## Auth
 
@@ -46,7 +48,8 @@ they carry plain names any listing can show.
   any write. Stop if the approved credentials are missing or invalid.
 - Browser automation on the official login page may take the current one-time
   code from the secret provider for that process only.
-- Harnesses never exchange credentials, generate TOTP, or call a
+- CLI, TV and harness tokens come from OAuth or a device link on the web app.
+  Harnesses never exchange credentials, generate TOTP, or call a
   credential-login API; standard OAuth refresh is fine.
 - Keep credentials and tokens out of logs, state dumps, transcripts,
   artifacts, command arguments, and uploads.

@@ -31,8 +31,9 @@ fix the lower one.
 ## Loop
 
 1. **Capture** the shipped app through the repository's harness.
-2. **Board** the change in the platform's Paper file, starting from those
-   captures, with references beside it.
+2. **Board** the change in the platform's Paper file, found through the
+   [Design canvases](#paper) index. Read the page right before you edit it, and
+   start from those captures, with references beside it.
 3. **Record** the chosen option in `DESIGN.md`, in the pull request that
    builds it or in a docs pull request before it. Run the repository's
    `DESIGN.md` lint.
