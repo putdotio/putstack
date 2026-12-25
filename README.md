@@ -34,12 +34,12 @@ pnpm dlx skills add putdotio/putstack -g -s putio-frontend-dev
 Replace `putio-frontend-dev` with another catalog name. Omit `-g` for a
 repository-local installation.
 
-The repository is also the `putstack` marketplace with one plugin, `putstack`,
+The repository is also the `putdotio` marketplace with one plugin, `putstack`,
 that bundles all skills:
 
 ```bash
 claude plugin marketplace add putdotio/putstack
-claude plugin install putstack@putstack
+claude plugin install putstack@putdotio
 ```
 
 The marketplace serves `main`.
