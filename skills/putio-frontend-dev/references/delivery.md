@@ -16,15 +16,20 @@ Each repo's workflows and release config own its targets, triggers, and gates.
 1. Build, verify, deploy, and smoke logic lives in repo commands. CI calls one
    repo-local `verify` from thin workflow YAML; keep an existing multi-lane
    task graph's lanes.
-2. Follow the [shared workflow contract](https://github.com/putdotio/.github)
-   for the final link and secret scans.
+2. End `verify` in CI with the shared `actions/links` and `actions/scan` from
+   [putdotio/.github](https://github.com/putdotio/.github), pinned to a release
+   commit. Write no link-check or scanner job of your own.
 3. Get `verify` passing locally before touching publish or deploy automation.
 
 ## Release
 
+- An npm package releases through the shared
+  [`frontend-release-npm.yml`](https://github.com/putdotio/.github#frontend-release-npmyml),
+  called after `verify` passes. Write no release job of your own.
 - pnpm's `minimumReleaseAge` gate exempts trusted publishers by name under
   `minimumReleaseAgeExclude`: `@putdotio/*` and official vendor packages such
-  as `@effect/tsgo`. Never pin a version there.
+  as `@effect/tsgo`. Never pin a version there by hand;
+  Renovate manages the `vite-plus` entries.
 - Before release, check the trusted ref, identity and artifact handoff against
   Delivery model. Stop if PR code could reach secrets or a privileged trigger.
   In a new pipeline, build without secrets, then sign and publish in a separate

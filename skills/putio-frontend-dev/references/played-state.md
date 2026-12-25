@@ -14,14 +14,16 @@ the player reports its duration.
 
 ## Known differences
 
-Apps differ on these edge cases. Leave them as they are unless the task asks.
+Apps differ on these edge cases, and no alignment is planned. Keep them out of
+a bug fix. If the request also asks to align one, say that it is a known
+difference and plan it as a separate change.
 
-- Rewatch past the threshold: web keeps 1; the other apps save the position
-  until close.
-- Bad threshold values: web and the TV apps fall back to 90; Android, iOS and
-  Roku clamp to 0–100.
-- Threshold 100: web and Android count position at the end; the other apps
-  wait for the ended event.
+- Rewatch past the threshold: `putio-web` keeps 1; the other apps save the
+  position until close.
+- Bad threshold values: `putio-web` and `putio-tv-legacy` fall back to 90;
+  Android, iOS, tvOS and Roku clamp to 0–100.
+- Threshold 100: `putio-web` and Android count position at the end; iOS, tvOS,
+  Roku and `putio-tv-legacy` wait for the ended event.
 
 ## Scenarios
 
