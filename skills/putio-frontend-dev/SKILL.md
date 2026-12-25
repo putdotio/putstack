@@ -1,6 +1,6 @@
 ---
 name: putio-frontend-dev
-description: "put.io end-user apps and shared frontend packages: UI, Paper design files, DESIGN.md, harnesses, docs, and delivery. Use in a put.io frontend repo or for put.io frontend conventions. SDKs, machine setup, putio CLI consumer use, browser-only inspection, and non-put.io frontends belong elsewhere."
+description: "Plan, fix, build, review or ship a change in a put.io app (web, TV, mobile, browser extension) or shared frontend package. Covers playback, played state, UI, Paper designs, DESIGN.md, test harnesses, docs and delivery. Not for SDKs, machine setup, or only using the putio CLI or a browser."
 ---
 
 # put.io frontend development
