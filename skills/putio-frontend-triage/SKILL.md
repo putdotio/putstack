@@ -1,6 +1,6 @@
 ---
 name: putio-frontend-triage
-description: "Triage or route a put.io frontend bug report, Sentry alert, or QA finding to its repo, branch, and build. Use before you investigate or file a put.io app, TV, or web bug. Fixing the bug belongs to putio-frontend-dev; SDK contract bugs belong to putio-sdk-dev; backend bugs belong to the put.io backend."
+description: "Find which put.io repo, branch and build a bug report, Sentry alert or QA finding belongs to, and which users it affects. Use when the owner or the affected users are not known yet. Not for planning or writing a fix, code review, or backend bugs."
 ---
 
 # put.io frontend triage
