@@ -2,7 +2,7 @@
   "name": "@putdotio/putstack",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.30.1",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "markdown:check": "oxfmt --check \"**/*.md\"",
     "verify": "pnpm run markdown:check && pnpm run plugin:check && pnpm run typecheck && pnpm run test",
@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "@uinaf/agent-plugin-stuff": "5.0.0",
+    "@uinaf/agent-plugin-stuff": "5.1.4",
     "oxfmt": "0.84.0",
     "typescript": "7.1.2"
   }
