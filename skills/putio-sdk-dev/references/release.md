@@ -1,7 +1,7 @@
 # SDK release supply chain
 
 put.io SDKs follow the frontend release policy in the put.io Notion, under
-Frontend / Delivery:
+Frontend / Engineering / Releases and access:
 
 - [Delivery model](https://app.notion.com/p/3ded546ba2f58103ae8ce55b0f7a7f9d):
   trusted refs and release identities

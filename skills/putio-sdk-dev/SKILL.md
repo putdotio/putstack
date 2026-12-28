@@ -5,7 +5,7 @@ description: "put.io SDK and API client packages in TypeScript, Swift, Kotlin, a
 
 # put.io SDK development
 
-Target repo `AGENTS.md`, docs, and release policy win. Detail lives in Notion: [SDK engineering guide](https://app.notion.com/p/3fdd546ba2f5817a9a06fc5f5f99db7b) and [Frontend hub](https://app.notion.com/p/dd26f70efbfb4eb0ba4dce43e3e12d01) › Products. For releases/publishes, read [release](./references/release.md).
+Target repo `AGENTS.md`, docs, and release policy win. Detail lives in Notion: [SDK engineering guide](https://app.notion.com/p/3fdd546ba2f5817a9a06fc5f5f99db7b) and [SDKs and tools](https://app.notion.com/p/3ded546ba2f5817497d9dd07f094446e). For releases/publishes, read [release](./references/release.md).
 
 ## Rules
 

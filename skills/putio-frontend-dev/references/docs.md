@@ -12,8 +12,10 @@ templates live in Notion:
   [org-wide policy](https://github.com/putdotio/.github/blob/main/SECURITY.md);
   a repo adds `SECURITY.md` only when its policy differs.
 - Link to tests for the rules they enforce and workflows for delivery. Keep
-  private store and signing procedures in Notion Delivery. Put other manual
-  release steps in `docs/releasing.md`, and only when a release needs a person.
+  private store and signing procedures in the Notion
+  [release guides](https://app.notion.com/p/3dfd546ba2f581c18810ebd08a42553d#444d546ba2f581e6a32afe703611b76b).
+  Put other manual release steps in `docs/releasing.md`, and only when a
+  release needs a person.
   Keep release steps out of `CONTRIBUTING.md` and `AGENTS.md`; put unchecked
   hazards for changing code there.
 - Keep existing architecture maps to module boundaries and data flow. Skip
