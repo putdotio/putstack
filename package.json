@@ -12,8 +12,8 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "@uinaf/agent-plugin-stuff": "5.1.4",
-    "oxfmt": "0.84.0",
+    "@uinaf/agent-plugin-stuff": "5.1.5",
+    "oxfmt": "0.85.0",
     "typescript": "7.1.2"
   }
 }
