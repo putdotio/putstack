@@ -1,57 +1,54 @@
 # Delivery
 
-Workflow detail lives in the put.io Notion:
+Read the repository’s workflows and release configuration for its targets, triggers and gates.
+Use the put.io Notion guides for shared policy:
 
-- [Delivery model](https://app.notion.com/p/3ded546ba2f58103ae8ce55b0f7a7f9d):
-  targets, trusted refs, release identities, workflow YAML mechanics
-- [Release security](https://app.notion.com/p/3ded546ba2f581a39ec9e28f38e6d3fc):
-  rulesets, runners, CI cost, incident runbook
-- [Secrets management](https://app.notion.com/p/3ded546ba2f581e19b74c6d119adb228):
-  vault layout, repo secret setup, and test accounts
-
-Each repo's workflows and release config own its targets, triggers, and gates.
+| Guide                                                                           | When to consult it                                          |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [Delivery model](https://app.notion.com/p/3ded546ba2f58103ae8ce55b0f7a7f9d)     | Targets, trusted refs, release identities and workflow YAML |
+| [Release security](https://app.notion.com/p/3ded546ba2f581a39ec9e28f38e6d3fc)   | Rulesets, runners, CI cost and incident response            |
+| [Secrets management](https://app.notion.com/p/3ded546ba2f581e19b74c6d119adb228) | Vault layout, repository setup and test accounts            |
 
 ## Verify
 
-1. Build, verify, deploy, and smoke logic lives in repo commands. CI calls one
-   repo-local `verify` from thin workflow YAML; keep an existing multi-lane
-   task graph's lanes.
-2. End `verify` in CI with the shared `actions/links` and `actions/scan` from
-   [putdotio/.github](https://github.com/putdotio/.github), pinned to a release
-   commit. Write no link-check or scanner job of your own.
-3. Get `verify` passing locally before touching publish or deploy automation.
+- Keep build, verification, deployment and smoke checks in repository commands.
+- Have CI call one repository-local `verify` from a thin workflow.
+- Preserve the lanes of an existing task graph.
+- End CI verification with the shared `actions/links` and `actions/scan` from [putdotio/.github](https://github.com/putdotio/.github), pinned to a release commit.
+- Use those actions exclusively for link checks and scans.
+- Get `verify` passing locally before editing publication or deployment automation.
 
 ## Release
 
-- An npm package releases through the shared
-  [`frontend-release-npm.yml`](https://github.com/putdotio/.github#frontend-release-npmyml),
-  called after `verify` passes. Write no release job of your own.
-- pnpm's `minimumReleaseAge` gate exempts trusted publishers by name under
-  `minimumReleaseAgeExclude`: `@putdotio/*` and official vendor packages such
-  as `@effect/tsgo`. Never pin a version there by hand;
-  Renovate manages the `vite-plus` entries.
-- Before release, check the trusted ref, identity and artifact handoff against
-  Delivery model. Stop if PR code could reach secrets or a privileged trigger.
-  In a new pipeline, build without secrets, then sign and publish in a separate
-  job that runs no repository code.
-  Check the repository's live Environment restrictions before dispatch.
-- After a delivery change, run the artifact or app smoke check, or record the
-  missing one as a repo gap.
+### npm and pnpm
+
+- After `verify` passes, release npm packages exclusively through the shared [`frontend-release-npm.yml`](https://github.com/putdotio/.github#frontend-release-npmyml).
+- For pnpm’s `minimumReleaseAge`, list trusted publisher exceptions by name in `minimumReleaseAgeExclude`.
+- This covers `@putdotio/*` and official vendor packages such as `@effect/tsgo`.
+- Leave `vite-plus` entries to Renovate and keep manual version pins out of the list.
+
+### Trust and artifact handoff
+
+1. Check the trusted ref, release identity and artifact handoff against the Delivery model.
+2. Stop if PR code could reach secrets or a privileged trigger.
+3. In new pipelines, build without secrets.
+4. Sign and publish in a separate job that runs no repository code.
+5. Check the repository’s live Environment restrictions before dispatch.
+6. After a delivery change, run the artifact or app smoke check. Record a missing check as a repository gap.
 
 ## Secrets
 
-- Default `verify` runs without secrets; secret-dependent flows get their own
-  target (`live-test`, `deploy`, `release`).
-- Use Secrets management for profile selection and process injection.
-  Agents never run `op` or write credentials to a plaintext file. When a tool
-  cannot read the process environment, stop and report the gap.
-- Exceptions keep their own setup: native Xcode builds, repos that
-  hold signing material, and repos whose `.env.example` carries plain device or
-  runtime values.
-- CI reads Environment secrets or OIDC; it never decrypts the vault or calls
-  `op`.
-- Public docs name only the input variable, commands, and output path, never
-  vault names, payload paths, recipients, or account identifiers. Non-secret
-  OIDC federation IDs used as shared workflow/action defaults (such as
-  `actions/beta-notes` in `putdotio/.github`) are exempt; this plugin also
-  intentionally keeps its Notion hub links and `repos.json` inventory.
+- Keep default `verify` free of secrets.
+- Give secret-dependent flows their own targets, such as `live-test`, `deploy` or `release`.
+- Follow Secrets management for profile selection and process injection.
+- Agents must never run `op` or write credentials to a plaintext file.
+- If a tool cannot read the process environment, stop and report the gap.
+- Preserve the existing setup for native Xcode builds, repositories holding signing material and `.env.example` files with plain device or runtime values.
+- In CI, use Environment secrets or OIDC. Never decrypt the vault or call `op` from CI.
+
+### Public documentation
+
+- Limit public setup instructions to the input variable, commands and output path.
+- Keep vault names, payload paths, recipients and account identifiers private.
+- Non-secret OIDC federation IDs used as shared workflow or action defaults are exempt, as in `actions/beta-notes` in `putdotio/.github`.
+- This plugin also retains its Notion hub links and `repos.json` inventory.

@@ -1,37 +1,40 @@
 # Top-level docs
 
-Section order and templates for README, CONTRIBUTING, and PR and issue
-templates live in Notion:
-[Frontend repo docs](https://app.notion.com/p/3fdd546ba2f581a69d8ff6c5fc6e1c79).
+Use [Frontend repo docs](https://app.notion.com/p/3fdd546ba2f581a69d8ff6c5fc6e1c79) for section order and templates.
 
-- `README.md` is for users (what, install, use); `CONTRIBUTING.md` is for
-  contributors (setup, run, checks), except `putdotio/.github` (a root
-  `CONTRIBUTING.md` there becomes the org-wide fallback). Every repo has a
-  `LICENSE`.
-- Security reporting follows the
-  [org-wide policy](https://github.com/putdotio/.github/blob/main/SECURITY.md);
-  a repo adds `SECURITY.md` only when its policy differs.
-- Link to tests for the rules they enforce and workflows for delivery. Keep
-  private store and signing procedures in the Notion
-  [release guides](https://app.notion.com/p/3dfd546ba2f581c18810ebd08a42553d#444d546ba2f581e6a32afe703611b76b).
-  Put other manual release steps in `docs/releasing.md`, and only when a
-  release needs a person.
-  Keep release steps out of `CONTRIBUTING.md` and `AGENTS.md`; put unchecked
-  hazards for changing code there.
-- Keep existing architecture maps to module boundaries and data flow. Skip
-  separate overviews, behavior specs and testing or harness catalogs. Other
-  docs cover shipped packages, licenses, and manual release steps
-  (`docs/releasing.md`).
-- Docs use kebab-case names, such as `docs/migrating-v12.md`.
-- PR and issue templates hold the review checklist; `CONTRIBUTING.md`
-  summarizes it. Templates name the media route: `gh pr create --attach` or
-  `gh pr comment --attach` (gh 2.99+).
-- With `AGENTS.md`, `CLAUDE.md` is a regular file containing only `@AGENTS.md`.
-- Use repo-relative links, and check every command, path, link, and badge you
-  write. Leave out volatile metrics such as test or coverage counts.
-- Mask user PII, and call third-party apps "ecosystem apps".
+## Choose the file
 
-Verify required files (`putdotio/.github` omits `CONTRIBUTING.md`):
+| File                   | What belongs here                                                                                                    |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `README.md`            | What the project does, how to install it and how to use it                                                           |
+| `CONTRIBUTING.md`      | Setup, run commands, checks and a summary of the review checklist                                                    |
+| PR and issue templates | The full checklist and media commands: `gh pr create --attach` or `gh pr comment --attach` (gh 2.99+)                |
+| `LICENSE`              | The license for every repository                                                                                     |
+| `SECURITY.md`          | Only a policy that differs from the [organization policy](https://github.com/putdotio/.github/blob/main/SECURITY.md) |
+| `CLAUDE.md`            | When `AGENTS.md` exists, a regular file containing only `@AGENTS.md`                                                 |
+
+Omit the root `CONTRIBUTING.md` in `putdotio/.github` because GitHub would use it across the organization.
+
+## Explain checks and releases
+
+- Link to the tests that enforce rules and the workflows that deliver changes.
+- Document hazards the checks miss in `CONTRIBUTING.md` or `AGENTS.md`.
+- Keep release procedures out of both files.
+- Keep private store and signing procedures in the Notion [release guides](https://app.notion.com/p/3dfd546ba2f581c18810ebd08a42553d#444d546ba2f581e6a32afe703611b76b).
+- Add `docs/releasing.md` only for other steps a person must perform.
+
+## Keep docs current
+
+- Limit existing architecture maps to module boundaries and data flow.
+- Reserve additional docs for shipped packages, licenses and manual release steps.
+- Skip separate overviews, behavior specs and testing or harness catalogs.
+- Name docs in kebab case, such as `docs/migrating-v12.md`.
+- Use repository-relative links and check every command, path, link and badge you write.
+- Omit volatile metrics such as test or coverage counts.
+- Mask user PII.
+- Call third-party apps “ecosystem apps”.
+
+## Verify required files
 
 ```bash
 test -e README.md && test -e LICENSE

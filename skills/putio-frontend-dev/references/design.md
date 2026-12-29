@@ -2,69 +2,60 @@
 
 ## Precedence
 
-Three sources, highest first. When they disagree, the higher one wins and you
-fix the lower one.
+Resolve disagreements in this order. Correct the lower-priority source.
 
-1. **[`@putdotio/design`](https://github.com/putdotio/putio-design)**: tokens,
-   fonts, and icons that platforms share. A shared value it lacks is a
-   putio-design change first; the platform takes it from the next release.
-2. **The surface's design contract**: check the nearest agent guide. Native
-   apps usually keep `DESIGN.md` at the repository root. The web monorepo
-   uses the [web contract](https://github.com/putdotio/putio-design/blob/main/DESIGN.md)
-   for the app, website and Auth, and [its TV contract](https://github.com/putdotio/putio-web/blob/main/apps/tv/DESIGN.md)
-   for TV. Platform decisions and type scales belong in the applicable file.
-3. **The platform's Paper file**: boards and reference captures. A choice in
-   Paper becomes binding when it lands in `DESIGN.md`.
+1. [`@putdotio/design`](https://github.com/putdotio/putio-design) owns shared tokens, fonts and icons.
+2. The surface’s design contract owns platform decisions and type scales.
+3. The platform’s Paper file holds boards and reference captures. A choice becomes binding when it lands in `DESIGN.md`.
+
+### Find the contract
+
+Check the nearest agent guide first.
+
+| Surface                   | Contract                                                                         |
+| ------------------------- | -------------------------------------------------------------------------------- |
+| Native apps               | Usually `DESIGN.md` at the repository root                                       |
+| Web app, website and Auth | [Web contract](https://github.com/putdotio/putio-design/blob/main/DESIGN.md)     |
+| Web TV                    | [TV contract](https://github.com/putdotio/putio-web/blob/main/apps/tv/DESIGN.md) |
 
 ## Rules
 
-- A new shared color, font or icon starts in `putio-design`. After its release,
-  the `DESIGN.md` generator writes the value, and the board uses that token.
-  Type no value by hand in either.
-- On web, follow Tailwind's names and scales (`--space-N` is `p-N`); the root
-  font size stays 100%. TV and native platforms keep their own grids.
-- Stories and Playwright specs test behavior, never computed styles or copy;
-  styles and copy come from `@putdotio/design`.
-- Porting a screen across platforms carries its actions, order, copy and
-  tokens. Draw it with the target platform's stock components.
+- Add missing shared values to `putio-design` first.
+- After release, generate the `DESIGN.md` values from the locked dependency.
+- Reference those tokens on the board. Keep hand-copied values out of both places.
+- On web, follow Tailwind names and scales (`--space-N` is `p-N`) and keep the root font size at 100%.
+- Use each TV or native platform’s own grid.
+- Limit stories and Playwright assertions to behavior. `@putdotio/design` owns styles and copy.
+- When porting a screen, preserve actions, order, copy and tokens.
+- Build the screen with the target platform’s stock components.
 
 ## Loop
 
-1. **Capture** the shipped app through the repository's harness.
-2. **Board** the change in the platform's Paper file, found through the
-   [Design canvases](#paper) index. Read the page right before you edit it, and
-   start from those captures, with references beside it.
-3. **Record** the chosen option in `DESIGN.md`, in the pull request that
-   builds it or in a docs pull request before it. Run the repository's
-   `DESIGN.md` lint.
-4. **Build**, then compare proof captures against the board.
+1. Capture the shipped app through its repository’s harness.
+2. Find the platform’s [Paper file](#paper) and read the page immediately before editing it.
+3. Start from the captures and put references beside the proposed change.
+4. Record the chosen option in `DESIGN.md` in the implementation PR or an earlier docs PR.
+5. Run the repository’s `DESIGN.md` lint.
+6. Build the change and compare fresh captures with the board.
 
 ## `DESIGN.md`
 
-- Use the
-  [design.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md):
-  YAML front-matter tokens, then `##` sections in the spec's order. Product
-  rules beyond the spec go in extra sections after them.
-- Shared tokens are generated from the locked `@putdotio/design` release and
-  checked in the repository's gate. Platform-only tokens live in its front
-  matter.
-- The repository's verify gate lints `DESIGN.md` against the format.
+- Use the [design.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md).
+- Put tokens in YAML front matter, followed by `##` sections in the specified order.
+- Append extra product rules after the standard sections.
+- Generate shared tokens from the locked `@putdotio/design` release.
+- Define platform-only tokens in the platform’s front matter.
+- Check generated tokens and lint the format in the repository’s verification gate.
 
 ## Paper
 
-The put.io Notion
-[Design canvases](https://app.notion.com/p/403d546ba2f581b89776c1760cf77bae)
-page indexes every Paper file, its owner, and how the team works with it.
-File links are private: they live in Notion.
+Use [Design canvases](https://app.notion.com/p/403d546ba2f581b89776c1760cf77bae) in put.io Notion to find each file, its owner and the team’s workflow.
+Keep private Paper file links in Notion.
 
-- Paper edits need the Paper MCP and the brand fonts installed. Without them,
-  name the board and the change for the user to make.
-- Read a board right before you edit it. Others edit the file between your
-  reads.
-- Add a new space for a platform as a page in its existing file.
-- Planning visuals go in the platform's file too, on their own page. Specs
-  and rationale go to Notion.
-- Boards carry one-line titles and labels. Rules and parity lists go to
-  Notion.
-- Reference captures of ecosystem apps stay on the file's References page,
-  labeled with the app's name.
+- Check for the Paper MCP and installed brand fonts before editing.
+- If either is missing, name the board and describe the change for the user to make.
+- Add new pages to the platform’s existing file.
+- Give planning visuals their own page in that file.
+- Use one-line titles and labels on boards.
+- Keep specs, rationale, rules and parity lists in Notion.
+- Put ecosystem app captures on the References page and label each with the app’s name.

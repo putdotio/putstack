@@ -5,90 +5,95 @@ description: "put.io frontend machine setup: check or converge tools, repo clone
 
 # put.io frontend setup
 
-Use these profiles for a full macOS or Linux environment. For one repository,
-follow its contributor guide and pinned tool versions.
+Use a profile for a full macOS or Linux environment.
+For a single repository, follow its contributor guide and pinned tool versions.
 
 ## Profiles
 
-The user names the profile. Ask when the request does not name one.
+Use the profile the user names. Ask if they leave it unspecified.
+Each [profile catalog](./catalog) lists tools, fonts, MCP connections and human steps.
 
-- `workstation`: a person's machine with supervised agents. Software plus vault
-  access (age identity, `fnox check`).
-- `sandbox`: an unattended agent machine, such as a Capy VM run from Slack or
-  automations. Software only; the GitHub auth and vault rows show `n/a`.
+| Profile       | Environment                                                            | Access                                                                        |
+| ------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `workstation` | A person’s machine with supervised agents                              | Check GitHub membership, the age identity and vault access with `fnox check`. |
+| `sandbox`     | An unattended machine, such as a Capy VM run from Slack or automations | Software only. GitHub auth and vault rows show `n/a`.                         |
 
-Profiles select software. Access is provisioned by a human, never by this
-skill. On a `sandbox`, never request, install, or print secrets.
-
-Each profile is a catalog in [`catalog/`](./catalog): tools, fonts, MCPs, and
-human steps. Items outside the chosen profile show `n/a`.
+Humans provision access.
+Never request, install or print secrets on a `sandbox`.
 
 ## Verbs
 
-- `check` (default) is read-only.
-- `converge` installs missing software (tools, fonts, clones) and is
-  idempotent: a second run changes nothing. On `workstation`, run it only when
-  the user asked. On `sandbox`, run it before any Paper work: sandbox machines
-  start without the brand fonts, and Paper falls back to other fonts silently.
+- `check` is the read-only default. Report the results.
+- `converge` installs missing tools, fonts and clones where the profile manages them.
+- A second `converge` on the same setup should leave it unchanged.
+- On `workstation`, run `converge` only on request.
+- On `sandbox`, run `converge` before Paper work. Paper silently substitutes missing brand fonts.
+
+## Steps
+
+Run the command from this skill’s directory with Node 24 or later.
+If Node is unavailable, use `mise x node@24 -- node scripts/setup.ts …`.
 
 ```bash
 node scripts/setup.ts <workstation|sandbox> [check|converge]
 ```
 
-Run it from this skill's directory with Node 24 or later. Without Node, use
-`mise x node@24 -- node scripts/setup.ts …`.
+### Read the result
 
-It prints one table of `item`, `status`, and `fix`. Statuses: `ok`, `missing`
-(converge fixes it), `unprovisioned` (a human grants access), `manual`, and
-`n/a`. It exits non-zero while any row is `missing` or `unprovisioned`.
+The script prints `item`, `status` and `fix`.
+It exits nonzero while any row is `missing` or `unprovisioned`.
 
-## Steps
+| Status          | Next step                                                     |
+| --------------- | ------------------------------------------------------------- |
+| `ok`            | The check passed.                                             |
+| `n/a`           | The item is outside this profile.                             |
+| `missing`       | Report the fix. Use `converge` for software within its scope. |
+| `unprovisioned` | A human must grant access.                                    |
+| `manual`        | Follow the `agent:` or `human:` instruction.                  |
 
-1. Run the script with the named profile and verb. `check` changes nothing:
-   report its rows. If `converge` still needs a system package, such as
-   `fontconfig`, install it with the package manager and converge once more. If
-   that fails, report the row with its fix. Unpack or build nothing by hand.
-2. Resolve every `manual` row that starts with `agent:`. Look for the put.io
-   connection among your own tools or their gateway (such as executor), then
-   make the read-only call the row names. A connection that is not there is
-   `missing`: do not search the machine for one.
-3. Report the final table with each `agent:` row set to `ok` or `missing`. Hand
-   the `human:` and `unprovisioned` rows to the user.
+### Resolve outstanding rows
 
-Done when every row is `ok` or `n/a`, or each remaining row names its fix and
-owner.
+1. If `converge` still needs a system package such as `fontconfig`, install it through the package manager.
+2. After installing that package, run `converge` once more.
+   If it fails, report the row and its fix. Skip manual unpacking and builds.
+3. For each `agent:` row, look for the put.io connection in your tools or their gateway, such as Executor.
+4. On a confirmed connection, make the [read-only call](./catalog/mcps.json) named in the row.
+5. Mark each `agent:` row `ok` or `missing`. If the connection is absent, stop the search there.
+6. Return the final table and hand `human:` and `unprovisioned` rows to the user.
+
+Finish when every row is `ok` or `n/a`, or each remaining row names its fix and owner.
 
 ## What it checks
 
-- **Tools:** `mise`, then the profile's tools through `mise use -g`. On
-  `workstation`, `gh` is signed in as an active `putdotio` organization member,
-  and that account also uploads PR media. On `sandbox`, git and `gh` go through
-  the platform's GitHub proxy, so the machine holds no GitHub token.
-- **Repos:** every entry of the frontend registry (`repos.json` from
-  `putdotio/putstack` on `main`; set `PUTIO_REPOS_JSON` to use a
-  local file). On `workstation`, each is cloned at its canonical path and
-  private entries are reachable. On `sandbox`, the platform clones the repos
-  (Capy: its project config), so the check uses `git ls-remote` for private repos.
-- **Fonts:** GT America Standard (thin to black, with italics) and Berkeley Mono
-  variable from `static.put.io`. `converge` verifies each download against its
-  pinned sha256 and OpenType header, then installs to `~/Library/Fonts` or
-  `~/.local/share/fonts/putio`. It installs one Berkeley Mono file, the TTF, and
-  requires the exact families `GT America` and `Berkeley Mono Variable`: Paper
-  font tokens name one family, and Chromium finds the variable file only by that
-  name. Files that the `putio-ios` and `putio-android`
-  brand-font manifests also pin carry the same sha256.
-- **MCPs:** Both profiles run [read-only probes](./catalog/mcps.json) on confirmed
-  put.io connections. Mark unavailable connections `missing`. Paper renders
-  only Google Fonts and installed fonts.
-- **Vault (`workstation`):** `oathtool` is available for provider-issued codes,
-  an age identity exists at `~/.config/fnox/age.txt`
-  (or `FNOX_AGE_KEY_FILE`), and `fnox -P <profile> --no-defaults check --all --strict` resolves
-  the [verification profiles](./scripts/setup.ts) without printing values.
+### Tools and repositories
 
-Font binaries are licensed: they stay on the machine, outside every repository.
+- Check `mise` first. The installer uses `mise use -g` for the profile’s tools.
+- Check every entry in the frontend registry, `repos.json` from `putdotio/putstack` on `main`.
+- Set `PUTIO_REPOS_JSON` to select a local registry file.
+
+| Profile       | GitHub and clones                                                                                                                                                              |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `workstation` | Check that `gh` is signed in as an active `putdotio` member. That account also uploads PR media. Check canonical clone paths and private repo access.                          |
+| `sandbox`     | Git and `gh` use the platform’s GitHub proxy. Keep GitHub tokens off the machine. The platform manages clones (Capy project config). Check private repos with `git ls-remote`. |
+
+### Fonts
+
+- Paper renders only Google Fonts and locally installed fonts.
+- `converge` installs GT America Standard from thin to black, including italics, and the single Berkeley Mono variable TTF from `static.put.io`.
+- `converge` checks each file’s pinned SHA-256 and OpenType header before installation.
+- The destination is `~/Library/Fonts` on macOS or `~/.local/share/fonts/putio` on Linux.
+- Check the exact family names `GT America` and `Berkeley Mono Variable`.
+- Paper tokens name one family, and Chromium finds the variable file by that exact name.
+- Files shared with the `putio-ios` and `putio-android` brand-font manifests use the same SHA-256.
+- Keep licensed font binaries on the machine and out of every repository.
+
+### Workstation vault
+
+- Check for `oathtool` for provider-issued codes.
+- Look for the age identity at `~/.config/fnox/age.txt` or `FNOX_AGE_KEY_FILE`.
+- Verify that `fnox -P <profile> --no-defaults check --all --strict` resolves the [verification profiles](./scripts/setup.ts) without printing values.
 
 ## Clones and worktrees
 
-Agent worktrees live in the coding harness's worktree folder, outside the
-canonical checkouts. Run `mise trust` in every new clone or worktree that has a
-mise config before running its commands.
+- Put agent worktrees in the coding harness’s worktree folder outside canonical checkouts.
+- In every new clone or worktree with a mise config, run `mise trust` before its commands.
