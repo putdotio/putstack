@@ -21,10 +21,10 @@ Follow the [CLI discovery reference](https://github.com/putdotio/putio-cli/blob/
 
 ## Auth
 
-1. Select the repository’s test profile under the [auth rules](./test-harness.md#auth).
+1. Select the repository’s test profile under the [auth rules](sign-in.md).
 2. Before touching the target surface, run the discovered auth status command with JSON output.
 3. If the profile is missing, follow the auth rules to import its provisioned token.
-4. Reserve device codes for dedicated sign-in journeys within the [shared budget](./test-harness.md#device-code-budget).
+4. Reserve device codes for dedicated sign-in journeys within the [shared budget](sign-in.md#device-code-budget).
 
 ## Paging
 

@@ -1,5 +1,6 @@
 # Delivery
 
+Check [delivery authority](../SKILL.md#delivery) before making changes.
 Read the repository’s workflows and release configuration for its targets, triggers and gates.
 Use the put.io Notion guides for shared policy:
 

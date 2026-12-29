@@ -9,16 +9,22 @@ The target repository’s `AGENTS.md`, documentation and established code take p
 Check its guidance and PR template for the affected surface, required checks and delivery target.
 Request access only for steps that need it.
 
-## Start
+## Choose the task
 
-| Task                                    | Reference                                    |
-| --------------------------------------- | -------------------------------------------- |
-| UI, Paper or `DESIGN.md`                | [Design](./references/design.md)             |
-| CI, verification, releases or secrets   | [Delivery](./references/delivery.md)         |
-| Top-level docs or agent guides          | [Documentation](./references/docs.md)        |
-| App, browser, TV or device verification | [Test harness](./references/test-harness.md) |
-| `start_from` or played state            | [Played state](./references/played-state.md) |
-| Harness using the `putio` CLI           | [CLI harness](./references/cli-harness.md)   |
+| Request                                       | Start here                                                                                   |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Plan, implement or review an app change       | [Repository ownership](#repositories) and [implementation rules](#implementation-and-review) |
+| Design a screen or edit Paper                 | [Capture, design and compare](playbooks/design.md)                                           |
+| Update `DESIGN.md` or check token ownership   | [Design contracts](references/design.md)                                                     |
+| Change CI, releases or secret handling        | [Delivery](playbooks/delivery.md)                                                            |
+| Edit top-level docs or agent guides           | [Documentation](references/docs.md)                                                          |
+| Verify an app, browser, TV or device          | [Test harness](references/test-harness.md)                                                   |
+| Run a signed-in test or test sign-in          | [Test account access](playbooks/sign-in.md)                                                  |
+| Use `putio` in a harness                      | [Discover commands and preview writes](playbooks/cli-harness.md)                             |
+| Change `start_from` or played state           | [Playback scenarios](references/played-state.md)                                             |
+| Authenticate a client or authorize media URLs | [Credentials and media](#credentials-and-media)                                              |
+| Add analytics or prepare public captures      | [Analytics and captures](#analytics-and-captures)                                            |
+| Ship a change                                 | [Verification](#verification) and [delivery limits](#delivery)                               |
 
 ## Repositories
 
