@@ -49,14 +49,6 @@ codex plugin marketplace add putdotio/putstack
 codex plugin add putstack@putdotio
 ```
 
-### Install one skill
-
-Pick a name from [Skills](#skills). Omit `-g` to install it in the current project.
-
-```sh
-pnpm dlx skills add putdotio/putstack -g -s putio-frontend-dev
-```
-
 ## Security
 
 Report security or privacy issues through the [put.io security policy](https://github.com/putdotio/.github/blob/main/SECURITY.md).
