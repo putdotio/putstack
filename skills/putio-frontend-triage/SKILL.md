@@ -38,7 +38,7 @@ Target repo `AGENTS.md` files and current tags win over this skill.
 - An Apple TV build with no `apple-tv-v2.*` tag: inspect `putio-ios` `main` (`Apps/tvOS`) as a search hint. Corroborate the build or release before patching; a missing tag does not prove ownership.
 - `putio-tv-native-legacy` Android TV is retired; its last tag is `android-tv-v2.*`.
 - `putio-android`: phones, Android TV and Fire TV, `io.put.putio`; tags `v3.*`. Confirm the installed Fire TV build before routing a sideload.
-- Check each other put.io frontend repo's default branch before routing (for example, `putio-sync` ships from `v2` and `putio-sync-desktop` ships from `master`).
+- Check each other put.io frontend repo's default branch before routing (for example, `putio-sync-desktop` ships from `master`).
 
 ## Sentry project to repo
 
