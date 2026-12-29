@@ -5,10 +5,14 @@
 
   <h1>putdotio/putstack</h1>
 
-  <p>Standalone skills for put.io development.</p>
+  <p>
+    Standalone skills for put.io development.
+    <br />
+    <a href="#skills"><b>Skills</b></a> · <a href="#install">Install</a> · <a href="CONTRIBUTING.md">Contributing</a>
+  </p>
 </div>
 
-## Catalog
+## Skills
 
 | Skill                                                            | Use it for                                                                      |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -19,41 +23,39 @@
 
 ## Install
 
-Browse the catalog:
+Choose your client below. Other clients that support [Agent Plugins](https://agent-plugins.org/)
+can use this repository’s [plugin.json](plugin.json).
 
-```bash
-pnpm dlx skills add putdotio/putstack --list
+### OpenCode
+
+OpenCode [scans skill directories](https://opencode.ai/docs/skills#discovery)
+including `~/.claude/skills`, but skips Claude Code’s plugin cache.
+
+```sh
+git clone https://github.com/putdotio/putstack.git ~/.config/opencode/skills/putstack
 ```
 
-Install one skill globally:
+### Claude Code
 
-```bash
+```text
+/plugin marketplace add putdotio/putstack
+/plugin install putstack@putdotio
+```
+
+### Codex CLI
+
+```sh
+codex plugin marketplace add putdotio/putstack
+codex plugin add putstack@putdotio
+```
+
+### Install one skill
+
+Pick a name from [Skills](#skills). Omit `-g` to install it in the current project.
+
+```sh
 pnpm dlx skills add putdotio/putstack -g -s putio-frontend-dev
 ```
-
-Replace `putio-frontend-dev` with another catalog name. Omit `-g` for a
-repository-local installation.
-
-The repository is also the `putdotio` marketplace with one plugin, `putstack`,
-that bundles all skills:
-
-```bash
-claude plugin marketplace add putdotio/putstack
-claude plugin install putstack@putdotio
-```
-
-The marketplace serves `main`.
-
-Installed as `putstack@putstack`? Follow [the steps to switch](https://github.com/putdotio/putstack/pull/180).
-
-Codex takes the same marketplace with `codex plugin marketplace add` and
-`codex plugin add`. The root `plugin.json` follows
-[Agent Plugins](https://agent-plugins.org) for other clients that install
-plugins from Git.
-
-## Docs
-
-- [Contributing](CONTRIBUTING.md): setup, skill layout rules, and the verify gate
 
 ## Security
 
