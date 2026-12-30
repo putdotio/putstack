@@ -16,8 +16,8 @@ node scripts/setup.ts <workstation|sandbox> check
 
 The script prints `item`, `status` and `fix`.
 It exits nonzero while any row is `missing` or `unprovisioned`.
-Treat the `fix` column as advice for the report, even after a nonzero exit.
-Do not run the suggested fixes.
+For `agent:` entries in the `fix` column, [run the read-only connection probes](#finish-the-audit) even after a nonzero exit.
+Report all other suggested fixes without applying them.
 
 | Status          | Next step                                     |
 | --------------- | --------------------------------------------- |
