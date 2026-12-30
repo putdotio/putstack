@@ -33,9 +33,10 @@ Use the put.io Notion guides for shared policy:
 1. Check the trusted ref, release identity and artifact handoff against the Delivery model.
 2. Stop if PR code could reach secrets or a privileged trigger.
 3. In new pipelines, build without secrets.
-4. Sign and publish in a separate job that runs no repository code.
-5. Check the repository’s live Environment restrictions before dispatch.
-6. After a delivery change, run the artifact or app smoke check. Record a missing check as a repository gap.
+   Sign and publish in a separate job that runs no repository code.
+4. Check the repository’s live Environment restrictions before dispatch.
+5. After a delivery change, run the artifact or app smoke check.
+   Record a missing check as a repository gap.
 
 ## Secrets
 

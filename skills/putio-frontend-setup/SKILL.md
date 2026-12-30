@@ -5,17 +5,21 @@ description: "put.io frontend machine setup: check or converge tools, repo clone
 
 # put.io frontend setup
 
+Questions about readiness, missing items or what could be installed are read-only audits.
+Run `check` only, report the gaps and stop.
+Never run `converge` to diagnose a gap or preview a fix: it installs software and clones repositories.
+
 Use a profile for a full macOS or Linux environment.
 For a single repository, follow its contributor guide and pinned tool versions.
 
 ## Choose the task
 
-| Request                                          | Start here                                                                       |
-| ------------------------------------------------ | -------------------------------------------------------------------------------- |
-| Audit a machine                                  | Run [setup](playbooks/setup.md) with `check`, the read-only default.             |
-| Install missing tools, fonts or managed clones   | Run [setup](playbooks/setup.md) with `converge` within the profile limits below. |
-| Explain a result                                 | [Status and next step](playbooks/setup.md#read-the-result)                       |
-| Look up a tool, clone, font or vault requirement | [Profile checks](references/checks.md)                                           |
+| Request                                          | Start here                                                                                   |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| Audit a machine                                  | [Check and report](playbooks/setup.md)                                                       |
+| Install missing tools, fonts or managed clones   | Check [installation limits](#installation-limits) before [installing](playbooks/install.md). |
+| Explain a result                                 | [Status and next step](playbooks/setup.md#read-the-result)                                   |
+| Look up a tool, clone, font or vault requirement | [Profile checks](references/checks.md)                                                       |
 
 ## Profiles
 
@@ -33,10 +37,12 @@ Never request, install or print secrets on a `sandbox`.
 ## Installation limits
 
 - On `workstation`, run `converge` only on request.
-- On `sandbox`, run `converge` before Paper work. Paper silently substitutes missing brand fonts.
+- On `sandbox`, run `converge` before requested Paper work because Paper silently substitutes missing brand fonts.
+  An audit of Paper readiness alone stays read-only.
 - A second `converge` on the same setup should leave it unchanged.
 
 ## Clones and worktrees
 
-- Put agent worktrees in the coding harness’s worktree folder outside canonical checkouts.
+- Use the coding harness’s native worktree tool and default location.
+  If unavailable, ask before choosing another location.
 - In every new clone or worktree with a mise config, run `mise trust` before its commands.
