@@ -4,13 +4,13 @@ Contributor guidance for this public put.io skill catalog.
 
 - Keep top-level docs short. Skills are quick references: the rules an agent
   needs to act, plus links. Detail, templates, and examples live in the put.io
-  Notion Frontend hub; add to `skills/<name>/references/` only when it changes
-  agent decisions.
+  Notion Frontend hub. Include details in a skill only when they change an
+  agent's decision.
 - Skill frontmatter has `name` and `description` only. Descriptions must name
   the put.io target, the requests that activate the skill, and the nearest
   work that does not belong to it.
-- Put routing and shared constraints in `SKILL.md` and conditional procedures
-  in focused references.
+- Start each `SKILL.md` with a request map and shared constraints.
+- Link to ordered procedures in `playbooks/` and lookup material in `references/`.
 - Keep each skill package standalone. Do not require or sequence against a
   sibling package. State prerequisites and boundaries as capabilities.
 - Keep public skills free of private repository content, credentials, account

@@ -1,34 +1,31 @@
 # Played state
 
-Read before changing how a player saves `start_from` or marks a file played.
-
-Each player app implements this on its own. Run the scenarios below against
-the app you change, and name the ones you ran.
+Use the [played-state spec](https://app.notion.com/p/429d546ba2f5811fa2fbe93f14fee380) before changing how a player saves `start_from` or marks a file played.
+Each app implements the behavior independently.
 
 ## What to check
 
-Use the [played-state spec](https://app.notion.com/p/429d546ba2f5811fa2fbe93f14fee380) for product behavior.
-Check the list mark, resume position and outgoing writes independently.
-A mark alone cannot prove where playback starts. Test audio again after
-the player reports its duration.
+- Run the scenarios below against the app you change and name the ones you ran.
+- Check the played mark in the file list.
+- Open the file and verify the actual resume position separately.
+- Inspect the outgoing `start_from` writes.
+- For audio, repeat the check after the player reports its duration.
 
 ## Known differences
 
-Apps differ on these edge cases, and no alignment is planned. Keep them out of
-a bug fix. If the request also asks to align one, say that it is a known
-difference and plan it as a separate change.
+Preserve these differences in bug fixes. There is no planned alignment.
+If the user asks for alignment, identify the known difference and plan that change separately.
 
-- Rewatch past the threshold: `putio-web` keeps 1; the other apps save the
-  position until close.
-- Bad threshold values: `putio-web` and `putio-tv-legacy` fall back to 90;
-  Android, iOS, tvOS and Roku clamp to 0–100.
-- Threshold 100: `putio-web` and Android count position at the end; iOS, tvOS,
-  Roku and `putio-tv-legacy` wait for the ended event.
+| Case                       | Current behavior                                                                                                   |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Rewatch past the threshold | `putio-web` keeps 1. Other apps save the position until close.                                                     |
+| Invalid threshold          | `putio-web` and `putio-tv-legacy` fall back to 90. Android, iOS, tvOS and Roku clamp to 0–100.                     |
+| Threshold 100              | `putio-web` and Android count position at the end. iOS, tvOS, Roku and `putio-tv-legacy` wait for the ended event. |
 
 ## Scenarios
 
-A 300 s video at threshold 90 (played at 270 s) unless the row says otherwise.
-Writes are the `start_from` values the app sends.
+Use a 300 s video and threshold 90 (played at 270 s) unless the row specifies another setup.
+Each expected write is a `start_from` value sent by the app.
 
 | Scenario                         | Setup                                | Steps                                                  | Expect                     |
 | -------------------------------- | ------------------------------------ | ------------------------------------------------------ | -------------------------- |
