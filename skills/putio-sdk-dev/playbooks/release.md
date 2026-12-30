@@ -1,5 +1,9 @@
 # SDK release supply chain
 
+Check [release authority](../SKILL.md#release-authority) and the target repository’s release policy first.
+For promotion alone, start with the published artifact and its original inspection record.
+Skip building and publishing and go to [Verify and promote](#verify-and-promote).
+
 Follow the frontend release policy in put.io Notion under Frontend / Engineering / Releases and access.
 
 | Decision                                                | Reference                                                                       |
@@ -20,6 +24,9 @@ Follow the frontend release policy in put.io Notion under Frontend / Engineering
 
 ## Build and publish
 
+For npm, verify that the shared workflow performs these steps.
+Do not run a second publication by hand.
+
 1. For versioned releases, build from the release tag.
 2. Check that the manifest version, tag, package metadata and public repository URL agree.
 3. Run the repository’s full verification.
@@ -30,6 +37,7 @@ Follow the frontend release policy in put.io Notion under Frontend / Engineering
 
 - Verify that the published package has provenance.
 - Verify that the published package or GitHub Release asset matches what you inspected.
-- Promote that exact published artifact without rebuilding it.
+- Stop if the artifact identity is missing or differs from the inspection record.
+- When promotion is requested, promote that exact published artifact without rebuilding it.
 - Never promote an Actions artifact.
 - Record the commit SHA, tag, package version, artifact digest, workflow run and published artifact identity.

@@ -1,6 +1,6 @@
 ---
 name: putio-sdk-dev
-description: "put.io SDK and API client packages in TypeScript, Swift, Kotlin, and similar languages: build, review, or release them. Use in a put.io SDK repository or for put.io SDK conventions. End-user app code, putio CLI operations, browser-only put.io inspection, and non-put.io SDKs belong elsewhere."
+description: "Guide put.io SDK and API client work in TypeScript, Swift, Kotlin and similar languages. Use when building, reviewing or releasing a client package or checking put.io SDK conventions. Skip end-user app code, putio CLI operations, browser-only inspection and unrelated repositories or packages."
 ---
 
 # put.io SDK development

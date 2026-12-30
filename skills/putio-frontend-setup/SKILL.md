@@ -38,5 +38,6 @@ Never request, install or print secrets on a `sandbox`.
 
 ## Clones and worktrees
 
-- Put agent worktrees in the coding harness’s worktree folder outside canonical checkouts.
+- Use the coding harness’s native worktree tool and default location.
+  If unavailable, ask before choosing another location.
 - In every new clone or worktree with a mise config, run `mise trust` before its commands.

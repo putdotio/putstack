@@ -1,6 +1,6 @@
 ---
 name: putio-frontend-dev
-description: "Plan, fix, build, review or ship a change in a put.io app (web, TV, mobile, browser extension) or shared frontend package. Covers playback, played state, UI, Paper designs, DESIGN.md, test harnesses, docs and delivery. Not for SDKs, machine setup, or only using the putio CLI or a browser."
+description: "Guide changes to put.io apps (web, TV, mobile, browser extension) and shared frontend packages. Use when planning, fixing, building, reviewing or shipping playback, played state, UI, Paper designs, DESIGN.md, test harnesses, docs or delivery changes. Skip SDK work, machine setup, and CLI-only or browser-only inspection."
 ---
 
 # put.io frontend development
@@ -67,7 +67,9 @@ Start with the [Frontend hub](https://app.notion.com/p/dd26f70efbfb4eb0ba4dce43e
 
 ### Analytics and captures
 
-- Record new events and values in Notion’s Analytics event contract during this task, before shipping.
+- Before shipping new events or values, check permission to edit Notion’s Analytics event contract.
+  If requested and authorized, update the contract in this task and verify the saved entries.
+  Otherwise report the pending contract update and ask before editing or shipping the affected change.
 - Keep links and quotes from that contract out of public repositories.
 - Use [public-safe demo data](./references/test-harness.md#demo-library) in captures intended for publication.
 

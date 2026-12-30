@@ -21,7 +21,8 @@ The target repository’s `AGENTS.md` and current tags take precedence.
 1. Get the app, platform, install source, version or build, and failure time.
 2. Shortlist repositories by [surface](references/builds.md#surface-to-repo) and [release prefix](references/builds.md#sentry-project-to-repo).
 3. Check each candidate with `git ls-remote --tags https://github.com/putdotio/<repo>.git '*<build>*'`.
-4. If the lookup fails, mark the build unverified.
+4. Treat substring matches as candidates only.
+   If the lookup fails, returns no tags or leaves multiple possible owners, keep the route provisional until other build evidence confirms it.
 5. Identify the [branch](references/builds.md#branch-lines) and confirm the bug on the live code path.
 6. Read the repository’s `AGENTS.md`, recent merged PRs and closed issues.
 7. Check [rejected approaches](./references/rejected.md) before suggesting a fix.

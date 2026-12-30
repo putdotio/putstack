@@ -43,3 +43,5 @@ Treat every `kind: write` command as a mutation, including device approval and r
 4. Compare the operation, profile, target IDs and values with the task.
 5. Ask before a destructive, costly or scope-expanding write.
 6. Execute only the authorized mutation.
+7. Read back the target and verify the expected change.
+   If the outcome is uncertain, stop before retrying until you can confirm whether the write took effect.
