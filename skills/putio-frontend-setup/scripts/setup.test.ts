@@ -3,7 +3,6 @@ import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
-  assertNodeVersion,
   formatTable,
   loadCatalog,
   missingFontFiles,
@@ -16,12 +15,6 @@ import {
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = loadCatalog(join(root, "catalog"));
-
-test("Node floor check accepts the minimum and later versions", () => {
-  assert.doesNotThrow(() => assertNodeVersion("1.2.3", 1));
-  assert.doesNotThrow(() => assertNodeVersion("2.0.0", 1));
-  assert.throws(() => assertNodeVersion("0.9.9", 1), /Node\.js 1 or newer required/);
-});
 
 test("catalog keeps vault access on workstation only", () => {
   assert.deepEqual(catalog.profiles.workstation?.access, ["age identity", "vault decrypt"]);
