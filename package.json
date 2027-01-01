@@ -2,6 +2,9 @@
   "name": "@putdotio/putstack",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "packageManager": "pnpm@12.31.0",
   "scripts": {
     "markdown:check": "oxfmt --check \"**/*.md\"",

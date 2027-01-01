@@ -3,6 +3,7 @@ import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
+  assertNodeVersion,
   formatTable,
   loadCatalog,
   missingFontFiles,
@@ -11,10 +12,18 @@ import {
   parseFcList,
   parseProfile,
   parseRegistry,
+  requiredNodeMajor,
 } from "./setup.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = loadCatalog(join(root, "catalog"));
+
+test("Node floor comes from package.json and accepts later versions", () => {
+  assert.equal(requiredNodeMajor(), 24);
+  assert.doesNotThrow(() => assertNodeVersion("24.0.0", 24));
+  assert.doesNotThrow(() => assertNodeVersion("26.15.1", 24));
+  assert.throws(() => assertNodeVersion("23.9.0", 24), /Node\.js 24 or newer required/);
+});
 
 test("catalog keeps vault access on workstation only", () => {
   assert.deepEqual(catalog.profiles.workstation?.access, ["age identity", "vault decrypt"]);
