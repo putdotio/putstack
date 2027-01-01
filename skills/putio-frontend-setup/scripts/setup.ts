@@ -50,7 +50,7 @@ const INTERNAL_REPO = "putdotio/internal";
 
 class CatalogError extends Error {}
 
-export function requiredNodeMajor(): number {
+function requiredNodeMajor(): number {
   const manifest = JSON.parse(
     readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../../../package.json"), "utf8"),
   ) as { engines?: { node?: unknown } };
