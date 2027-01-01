@@ -3,8 +3,8 @@
 Check the [profile and installation limits](../SKILL.md#installation-limits) before changing the machine.
 For a readiness question, use [Check and report](setup.md) and stop.
 
-1. Run the command from the [skill root](../) with the Node version required by [package.json](../../../package.json).
-   If Node is unavailable and installation is authorized, use `mise x node@$(tr -d '[:space:]' < ../../.node-version) -- node scripts/setup.ts …`.
+1. Run the command from the [skill root](../) with the Node version required by [package.json](../package.json).
+   If Node is unavailable and installation is authorized, install that Node version first.
 
    ```bash
    node scripts/setup.ts <workstation|sandbox> converge

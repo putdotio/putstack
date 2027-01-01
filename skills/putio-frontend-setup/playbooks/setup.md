@@ -5,7 +5,7 @@ During an audit, write only the requested report.
 
 ## Steps
 
-Run the command from the [skill root](../) with the Node version required by [package.json](../../../package.json).
+Run the command from the [skill root](../) with the Node version required by [package.json](../package.json).
 If no suitable Node is installed, report the prerequisite and continue with the available read-only checks.
 
 ```bash
