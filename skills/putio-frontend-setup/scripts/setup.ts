@@ -50,26 +50,6 @@ const INTERNAL_REPO = "putdotio/internal";
 
 class CatalogError extends Error {}
 
-function requiredNodeMajor(): number {
-  const manifest = JSON.parse(
-    readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../package.json"), "utf8"),
-  ) as { engines?: { node?: unknown } };
-  const range = manifest.engines?.node;
-  const match = typeof range === "string" ? /^>=(\d+)$/.exec(range) : null;
-  if (!match) throw new CatalogError("package.json must declare engines.node as >=MAJOR");
-  return Number(match[1]);
-}
-
-export function assertNodeVersion(
-  version: string = process.versions.node,
-  required: number = requiredNodeMajor(),
-): void {
-  const major = Number(version.split(".")[0]);
-  if (!Number.isInteger(major) || major < required) {
-    throw new CatalogError(`Node.js ${required} or newer required; found ${version}`);
-  }
-}
-
 function record(value: unknown, at: string): Record<string, unknown> {
   if (typeof value !== "object" || value === null || Array.isArray(value))
     throw new CatalogError(`${at}: expected an object`);
@@ -641,7 +621,6 @@ export function parseArgs(argv: string[]): { profile: string; verb: Verb } | nul
 }
 
 async function main(): Promise<void> {
-  assertNodeVersion();
   const args = parseArgs(process.argv.slice(2));
   if (!args) {
     console.error(`usage: setup.ts <${PROFILE_NAMES.join("|")}> [check|converge]`);
@@ -656,4 +635,4 @@ async function main(): Promise<void> {
   process.exit(await new Setup(catalog, args.profile, args.verb).run());
 }
 
-if (import.meta.main ?? process.argv[1] === fileURLToPath(import.meta.url)) await main();
+if (import.meta.main) await main();
