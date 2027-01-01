@@ -26,7 +26,7 @@
 - For an Apple TV build missing an `apple-tv-v2.*` tag, investigate `Apps/tvOS` on `putio-ios` `main`.
 - Treat that path as a lead. Confirm ownership from the build or release before any patch.
 - Confirm the installed Fire TV build before routing a sideload.
-- Check the default branch of each other frontend repository. For example, `putio-sync-desktop` ships from `master`.
+- Check the default branch of each other frontend repository. For example, `putio-sync-desktop` ships from `main`.
 
 ## Sentry project to repo
 
