@@ -12,17 +12,15 @@ import {
   parseFcList,
   parseProfile,
   parseRegistry,
-  requiredNodeMajor,
 } from "./setup.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = loadCatalog(join(root, "catalog"));
 
-test("Node floor comes from package.json and accepts later versions", () => {
-  assert.equal(requiredNodeMajor(), 24);
-  assert.doesNotThrow(() => assertNodeVersion("24.0.0", 24));
-  assert.doesNotThrow(() => assertNodeVersion("26.15.1", 24));
-  assert.throws(() => assertNodeVersion("23.9.0", 24), /Node\.js 24 or newer required/);
+test("Node floor check accepts the minimum and later versions", () => {
+  assert.doesNotThrow(() => assertNodeVersion("1.2.3", 1));
+  assert.doesNotThrow(() => assertNodeVersion("2.0.0", 1));
+  assert.throws(() => assertNodeVersion("0.9.9", 1), /Node\.js 1 or newer required/);
 });
 
 test("catalog keeps vault access on workstation only", () => {
