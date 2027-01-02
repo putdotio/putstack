@@ -3,7 +3,7 @@
     <img src="assets/icon.png" width="72" alt="put.io logo">
   </p>
 
-  <h1>putdotio/putstack</h1>
+  <h1>putstack</h1>
 
   <p>
     Standalone skills for put.io development.
