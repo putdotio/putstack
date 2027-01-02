@@ -1,41 +1,24 @@
 # Test harness
 
-See the [Test harness guide](https://app.notion.com/p/3fdd546ba2f581b5b682c1f78d73848b) for layers, platform notes and examples.
+Extend the repo’s existing commands and auth entry points.
+See the [Test harness guide](https://app.notion.com/p/3fdd546ba2f581b5b682c1f78d73848b) for platform examples.
 
-## Commands and checks
+- Keep journeys and fixtures in the app repo. Separate platform actions from scenarios.
+- Connect deterministic, typed commands with structured output to `verify`, `smoke` or `live-test`.
+- Stop on missing hardware or configuration and name the required setup.
+- If Sentry checks need diagnostics, enable them on the test profile and restore the prior setting afterward.
+- Upload a fresh file to test without an MP4. `files.copy` shares the source conversion.
+- Save captures, logs and dumps in an ignored directory. Keep device IPs, credentials, certificates, signing material, tokens, account IDs, personal paths and private content IDs out of Git.
 
-- Extend the repository’s existing harness commands and auth entry points first.
-- Expose deterministic, typed commands with structured output in the repository.
-- Separate platform actions (`install`, `launch`, `screenshot`) from scenarios (`play-video`).
-- Keep product journeys and fixtures in the app repository.
-- Connect the harness to `verify`, `smoke` or `live-test`.
-- Fail early on missing hardware or configuration and name the exact setup required.
-- Wait for observable state.
-- For Sentry verification, enable diagnostics on the test profile if needed and restore the prior setting afterward.
+## Device-code budget
 
-### Fixtures and artifacts
-
-- Upload a fresh file for a test that needs a file without an MP4. A `files.copy` result shares the source’s conversion.
-- Write screenshots, logs, state dumps and recordings to an ignored working directory.
-- Keep device IPs, passwords, certificates, signing material, tokens, account identifiers, personal paths and private content IDs out of Git.
-
-For account-backed tests, follow [test account access](../playbooks/sign-in.md) and the [device-code budget](../playbooks/sign-in.md#device-code-budget).
+For account tests, follow [test profile setup](../playbooks/sign-in.md) and the [shared network limit](../playbooks/sign-in.md#device-code-budget).
 
 ## Demo library
 
-Seeded files, folders and people appear in screenshots and store listings.
-Use plain, invented names that are safe to publish without attribution.
-
-| Item       | Example or convention                                                  |
-| ---------- | ---------------------------------------------------------------------- |
-| Titles     | Low Tide, Northbound, Paper Satellites, Quiet Hours, The Glass Orchard |
-| Films      | Include a year, as in `Northbound (2019).mkv`.                         |
-| Episodes   | `Low Tide – Episode 1.mkv`                                             |
-| Subtitles  | Use the video’s name plus `.en.srt`.                                   |
-| Music      | `Static Bloom – Main Theme.flac`                                       |
-| Long names | `Paper Satellites – The Complete Director's Commentary Edition.mkv`    |
-| People     | Fictional first names                                                  |
-
-- Keep resolution, codec, release group and `SxxEyy` inputs inside the parser test that needs them.
-- Use `PUTIO` as the release group.
-- After a rename, regenerate snapshots and visual baselines that still show the old names.
+Seeded names appear in store screenshots. Invent plain file and folder names that need no attribution.
+Use fictional first names for people.
+Include film years (`Northbound (2019).mkv`), number episodes (`Low Tide – Episode 1.mkv`) and match subtitle names with `.en.srt`.
+For truncation tests, try `Paper Satellites – The Complete Director's Commentary Edition.mkv`.
+Reserve resolution, codec, release group (`PUTIO`) and `SxxEyy` for parser tests that need them.
+Regenerate affected snapshots and visual baselines after renames.

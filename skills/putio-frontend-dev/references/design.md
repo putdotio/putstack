@@ -32,10 +32,29 @@ Check the nearest agent guide first.
 ## `DESIGN.md`
 
 - Use the [design.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md).
-- Put tokens in YAML front matter, followed by `##` sections in the specified order.
-- Append extra product rules after the standard sections.
-- Generate shared tokens from the locked `@putdotio/design` release.
-- Define platform-only tokens in the platform’s front matter.
+- Put product rules after the standard sections.
+- Define platform-only tokens in the platform’s YAML front matter.
 - Check generated tokens and lint the format in the repository’s verification gate.
 
-For board changes, follow the [Paper workflow](../playbooks/design.md).
+## Loop
+
+1. Capture the shipped app through its repository’s harness.
+2. Check for the [Paper file](#paper), Paper MCP and installed brand fonts.
+   If any is missing, stop before editing and describe the change for the user to make on the named board.
+3. Read the page immediately before editing it.
+4. Start from the captures and put references beside the proposed change.
+5. For board work alone, return the design and stop.
+6. For a requested docs or implementation change, record the chosen option in `DESIGN.md` in the implementation PR or an earlier docs PR.
+7. Run the repository’s `DESIGN.md` lint.
+8. For implementation, build the change and compare fresh captures with the board.
+
+## Paper
+
+Find the platform’s file and owner in [Design canvases](https://app.notion.com/p/403d546ba2f581b89776c1760cf77bae).
+Keep private Paper file links in Notion.
+
+- Add new pages to the platform’s existing file.
+- Give planning visuals their own page in that file.
+- Use one-line titles and labels on boards.
+- Keep specs, rationale, rules and parity lists in Notion.
+- Put ecosystem app captures on the References page and label each with the app’s name.
