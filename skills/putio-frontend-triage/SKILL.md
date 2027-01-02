@@ -15,7 +15,8 @@ The repository’s `AGENTS.md` and current tags take precedence.
 3. Check each candidate with `git ls-remote --tags https://github.com/putdotio/<repo>.git '*<build>*'`.
 4. A substring match alone cannot confirm ownership. If lookup fails, finds nothing or leaves multiple owners, report a provisional route until other build evidence confirms it.
 5. Confirm the [branch](references/builds.md#branch-lines) and live code path.
-6. Before suggesting a fix, check [rejected approaches](references/rejected.md).
+6. Look through recent merged PRs and closed issues. It may already be fixed or declined.
+7. Before suggesting a fix, check [rejected approaches](references/rejected.md).
 
 ## Affected users
 
