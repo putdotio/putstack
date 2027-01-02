@@ -10,7 +10,7 @@
 
 - Use OAuth or web app device linking for CLI, TV and harness tokens. Standard OAuth refresh is allowed.
 - Harnesses must never exchange credentials, generate TOTP or call credential-login APIs.
-- Only official login page automation may use the provider’s current OTP, for that process alone.
+- Only browser automation on the official login page may use the current one-time code from the secret provider, and only for that process.
 - Keep credentials and tokens out of logs, dumps, transcripts, artifacts, arguments and uploads.
 - Use only non-account fixtures in harness payloads and dedicated machine identities for unattended runs.
 

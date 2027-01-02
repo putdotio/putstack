@@ -27,7 +27,7 @@ Keep effects in adapters and leaf components. The server decides playability.
 
 ## Credentials and media
 
-- Enter usernames, passwords and current OTPs only on official put.io websites. Keep TOTP seeds with the provider.
+- Enter usernames, passwords and current OTPs only on official put.io websites. Keep TOTP seeds in the secret provider.
 - CLI, mobile, TV, extension and harness clients receive only OAuth tokens or linking codes.
 - Never run `op`, store plaintext secrets or put tokens in arguments or logs.
 - Media URLs take the account download token by query parameter or `Authorization: Token`. Never use the API access token. See Notion’s File URL token contract.
