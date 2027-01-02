@@ -14,15 +14,16 @@ For promotion alone, take the published artifact and original inspection record 
 For npm, use the Wax publisher under “Publishing npm packages” in [putdotio/.github](https://github.com/putdotio/.github).
 Verify the workflow performs these checks. Never publish again by hand.
 
-1. Build tagged releases from the release tag. Wax stamps npm versions during packaging.
-2. Match manifest version, tag, package metadata and public repository URL.
-3. Run full repository verification.
+1. Run full repository verification.
+2. For npm, keep the source manifest at `0.0.0`. Wax chooses the version from tags and Conventional Commits, stamps it during packaging and creates the release tag. For other tag-based releases, build from the release tag.
+3. Check the packaged manifest against the planned version, package metadata and public repository URL.
 4. Inspect the packed package or built artifact.
 5. Only then load scoped credentials and publish.
 
 ## Verify and promote
 
 Check package provenance.
+Match the release tag to the published version.
 Match the published package or GitHub Release asset against the inspection record.
 Stop if its identity is missing or differs.
 When asked to promote, use that exact published artifact.

@@ -8,6 +8,7 @@ description: "Guide changes to put.io apps (web, TV, mobile, browser extension) 
 Find owners and paths in [repos.json](repos.json) under `owns`. Include SDKs only on request.
 Check `visibility` before linking across repos. Keep private content out of public repos.
 The target’s `AGENTS.md`, docs and code take precedence.
+Check review findings against the contract and observed behavior.
 
 - Apps: [played state and `start_from`](references/played-state.md), [credentials and media](#credentials-and-media).
 - Design: [Paper](references/design.md#loop) and [design contracts](references/design.md).

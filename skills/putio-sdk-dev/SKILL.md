@@ -15,7 +15,7 @@ Keep private material out of public repositories.
 ## Client contract
 
 - Check backend behavior and tests first, then first-party usage, maintained SDKs, archived clients and published docs, in that order.
-- Group public methods by domain.
+- Organize each public package and its methods by domain. Follow the language’s native conventions.
 - TypeScript’s Effect client defines the full API. Keep parallel clients like Promise aligned.
 - Expand Swift (`async throws`) and Kotlin (coroutines) only for verified backend behavior first-party apps use.
 - Parse at the boundary. Parsed types and typed errors are public API.

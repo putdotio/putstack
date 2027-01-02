@@ -5,7 +5,7 @@ description: "put.io frontend machine setup: check or converge tools, repo clone
 
 # put.io frontend setup
 
-For a single repository, follow its contributor guide.
+For a single repository, follow its contributor guide and pinned tool versions.
 For machine setup, choose [check](#check) or [install](#install) and use the requested [profile](catalog).
 See [profile checks](references/checks.md) for tool, clone, font and vault requirements.
 Infer a profile only when the environment is certain. If in doubt, ask before running anything.

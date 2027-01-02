@@ -4,6 +4,7 @@ Extend the repo’s existing commands and auth entry points.
 See the [Test harness guide](https://app.notion.com/p/3fdd546ba2f581b5b682c1f78d73848b) for platform examples.
 
 - Keep journeys and fixtures in the app repo. Separate platform actions from scenarios.
+- Wait for observable state before advancing.
 - Connect deterministic, typed commands with structured output to `verify`, `smoke` or `live-test`.
 - Stop on missing hardware or configuration and name the required setup.
 - If Sentry checks need diagnostics, enable them on the test profile and restore the prior setting afterward.
