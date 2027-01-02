@@ -16,7 +16,7 @@ Verify the workflow performs these checks. Never publish again by hand.
 
 1. Run full repository verification.
 2. For npm, keep the source manifest at `0.0.0`. Wax chooses the version from tags and Conventional Commits, stamps it during packaging and creates the release tag. For other tag-based releases, build from the release tag.
-3. Check the packaged manifest against the planned version, package metadata and public repository URL.
+3. Check the packaged manifest against the planned version, package metadata and public repository URL. If building from a tag, require its version to match the manifest before publishing.
 4. Inspect the packed package or built artifact.
 5. Only then load scoped credentials and publish.
 
